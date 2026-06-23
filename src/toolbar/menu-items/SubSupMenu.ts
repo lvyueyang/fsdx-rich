@@ -1,12 +1,13 @@
 // 上标/下标菜单项
 import { BaseMenuItem } from './BaseMenuItem'
 import type { Editor } from '@tiptap/core'
+import { icons } from '../icons'
 
 export class SubSupMenu extends BaseMenuItem {
   name = 'subSup'
   group = 'format'
   title = '上标'
-  icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l10-16"/><path d="M14 20L4 4"/></svg>'
+  icon = icons.subSup
 
   update(editor: Editor): void {
     this.setActive(editor.isActive('superscript') || editor.isActive('subscript'))

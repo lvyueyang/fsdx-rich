@@ -1,6 +1,7 @@
 // 撤销/重做菜单项
 import { BaseMenuItem } from './BaseMenuItem'
 import type { Editor } from '@tiptap/core'
+import { icons } from '../icons'
 
 export class UndoRedoMenu extends BaseMenuItem {
   name = 'undoRedo'
@@ -25,12 +26,12 @@ export class UndoRedoMenu extends BaseMenuItem {
   /** 覆写 render，渲染两个按钮 */
   render(container: HTMLElement): void {
     this.undoBtn = this.createButton(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+      icons.undo,
       '撤销',
       () => this.editor?.chain().focus().undo().run()
     )
     this.redoBtn = this.createButton(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+      icons.redo,
       '重做',
       () => this.editor?.chain().focus().redo().run()
     )

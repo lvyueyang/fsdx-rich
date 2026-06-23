@@ -13,17 +13,19 @@ import { TaskItem } from '@tiptap/extension-task-item'
 import { Subscript } from '@tiptap/extension-subscript'
 import { Superscript } from '@tiptap/extension-superscript'
 import { Placeholder } from '@tiptap/extension-placeholder'
+import { BubbleMenu } from '@tiptap/extension-bubble-menu'
 import Indent from '../extensions/Indent'
 import Video from '../extensions/Video'
 import type { Extensions } from '@tiptap/core'
 
 export interface ExtensionConfig {
   placeholder?: string
+  bubbleMenuElement?: HTMLElement | null
 }
 
 /** 获取所有扩展，按需配置 */
 export function getExtensions(config: ExtensionConfig = {}): Extensions {
-  return [
+  const extensions: Extensions = [
     StarterKit.configure({
       // 禁用 heading 的默认级别，后续按需配置
       heading: {
@@ -67,4 +69,20 @@ export function getExtensions(config: ExtensionConfig = {}): Extensions {
     }),
     Video,
   ]
+
+  if (config.bubbleMenuElement) {
+    extensions.push(
+      BubbleMenu.configure({
+        element: config.bubbleMenuElement,
+        shouldShow: ({ editor, state }) => {
+          if (!editor.isEditable) return false
+          const { from, to } = state.selection
+          if (from === to) return false
+          return true
+        },
+      }),
+    )
+  }
+
+  return extensions
 }

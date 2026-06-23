@@ -1,12 +1,13 @@
 // 缩进/取消缩进菜单项
 import { BaseMenuItem } from './BaseMenuItem'
 import type { Editor } from '@tiptap/core'
+import { icons } from '../icons'
 
 export class IndentMenu extends BaseMenuItem {
   name = 'indent'
   group = 'paragraph'
   title = '增加缩进'
-  icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 3 16"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/></svg>'
+  icon = icons.indent
 
   update(_editor: Editor): void {}
 

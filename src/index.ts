@@ -4,6 +4,7 @@ export type {
   EditorConfig,
   EditorInstance,
   ToolbarConfig,
+  BubbleMenuConfig,
   MenuItemConfig,
   Locale,
 } from './types'

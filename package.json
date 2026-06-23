@@ -44,6 +44,7 @@
   },
   "dependencies": {
     "@tiptap/core": "^3.17.0",
+    "@tiptap/extension-bubble-menu": "^3.27.1",
     "@tiptap/extension-color": "^3.17.0",
     "@tiptap/extension-font-family": "^3.17.0",
     "@tiptap/extension-highlight": "^3.17.0",

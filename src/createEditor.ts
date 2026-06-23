@@ -1,6 +1,7 @@
 // 工厂函数，创建完整的富文本编辑器实例
 import { EditorCore } from './editor/EditorCore'
 import { Toolbar } from './toolbar/Toolbar'
+import { BubbleMenuUI } from './toolbar/bubble/BubbleMenuUI'
 import { setLocale } from './i18n'
 import type { EditorConfig, EditorInstance } from './types'
 
@@ -25,11 +26,24 @@ export function createEditor(config: EditorConfig): EditorInstance {
   editorContent.className = 'fsdx-editor-content'
   container.appendChild(editorContent)
 
+  // 创建气泡菜单
+  const bubbleMenuEnabled = config.bubbleMenu !== false
+  let bubbleMenuUI: BubbleMenuUI | null = null
+  if (bubbleMenuEnabled) {
+    const bubbleConfig = typeof config.bubbleMenu === 'object'
+      ? config.bubbleMenu
+      : undefined
+    bubbleMenuUI = new BubbleMenuUI(bubbleConfig)
+  }
+
   // 创建编辑器核心
-  const core = new EditorCore({
-    ...config,
-    container: editorContent,
-  })
+  const core = new EditorCore(
+    {
+      ...config,
+      container: editorContent,
+    },
+    bubbleMenuUI?.getElement() ?? undefined,
+  )
 
   // 创建工具栏
   const toolbar = new Toolbar(config.toolbar)
@@ -40,6 +54,13 @@ export function createEditor(config: EditorConfig): EditorInstance {
     toolbar.setUploadVideo(config.uploadVideo)
   }
   toolbar.attach(core.getEditor(), container)
+
+  // 绑定气泡菜单
+  if (bubbleMenuUI) {
+    bubbleMenuUI.setEditor(core.getEditor())
+    core.getEditor().on('selectionUpdate', () => bubbleMenuUI!.update())
+    core.getEditor().on('transaction', () => bubbleMenuUI!.update())
+  }
 
   // 应用只读模式
   if (config.readonly) {
@@ -57,6 +78,7 @@ export function createEditor(config: EditorConfig): EditorInstance {
     },
     setReadonly: (readonly: boolean) => core.setReadonly(readonly),
     destroy: () => {
+      bubbleMenuUI?.destroy()
       toolbar.destroy()
       core.destroy()
       container.innerHTML = ''

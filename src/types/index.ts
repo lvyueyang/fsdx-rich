@@ -23,6 +23,8 @@ export interface EditorConfig {
   onChange?: (html: string, json: object) => void
   /** 只读模式 */
   readonly?: boolean
+  /** 气泡菜单，默认开启，传 false 关闭 */
+  bubbleMenu?: boolean | BubbleMenuConfig
 }
 
 /** 工具栏配置 */
@@ -31,6 +33,12 @@ export interface ToolbarConfig {
   items?: string[]
   /** 要排除的菜单项名称列表 */
   exclude?: string[]
+}
+
+/** 气泡菜单配置 */
+export interface BubbleMenuConfig {
+  /** 要显示的气泡菜单项名称列表，不传则显示默认项 */
+  items?: string[]
 }
 
 /** 编辑器实例对外接口 */

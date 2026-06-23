@@ -1,28 +1,13 @@
 // 文字对齐菜单项
 import { BaseMenuItem } from './BaseMenuItem'
 import type { Editor } from '@tiptap/core'
+import { icons } from '../icons'
 
 const ALIGN_ITEMS: { align: string; icon: string; title: string }[] = [
-  {
-    align: 'left',
-    title: '左对齐',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="17" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>',
-  },
-  {
-    align: 'center',
-    title: '居中对齐',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="18" y1="14" x2="6" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>',
-  },
-  {
-    align: 'right',
-    title: '右对齐',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="7" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>',
-  },
-  {
-    align: 'justify',
-    title: '两端对齐',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>',
-  },
+  { align: 'left', title: '左对齐', icon: icons.alignLeft },
+  { align: 'center', title: '居中对齐', icon: icons.alignCenter },
+  { align: 'right', title: '右对齐', icon: icons.alignRight },
+  { align: 'justify', title: '两端对齐', icon: icons.alignJustify },
 ]
 
 export class TextAlignMenu extends BaseMenuItem {

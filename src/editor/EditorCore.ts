@@ -6,13 +6,14 @@ import type { EditorConfig } from '../types'
 export class EditorCore {
   editor: Editor
 
-  constructor(config: EditorConfig) {
+  constructor(config: EditorConfig, bubbleMenuElement?: HTMLElement | null) {
     this.editor = new Editor({
       element: this.resolveElement(config.container),
       content: config.content || '',
       editable: !config.readonly,
       extensions: getExtensions({
         placeholder: config.placeholder,
+        bubbleMenuElement,
       }),
       onUpdate: ({ editor }) => {
         config.onChange?.(editor.getHTML(), editor.getJSON())
