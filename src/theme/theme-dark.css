@@ -1,0 +1,47 @@
+/* FSdx Rich Editor - Dark 主题 CSS 变量 */
+[data-theme='dark'] {
+  --fsdx-bg: #1a1a2e;
+  --fsdx-bg-secondary: #222240;
+  --fsdx-bg-hover: #2a2a4a;
+  --fsdx-bg-active: #333358;
+  --fsdx-text: #e8e8f0;
+  --fsdx-text-secondary: #9090a8;
+  --fsdx-text-disabled: #555570;
+  --fsdx-border: #3a3a5c;
+  --fsdx-border-light: #2e2e48;
+  --fsdx-shadow: rgba(0, 0, 0, 0.3);
+  --fsdx-shadow-popup: rgba(0, 0, 0, 0.5);
+
+  --fsdx-primary: #5b8cff;
+  --fsdx-primary-hover: #7aa3ff;
+  --fsdx-primary-active: #3d6bff;
+  --fsdx-primary-light: rgba(91, 140, 255, 0.12);
+
+  --fsdx-success: #26d98b;
+  --fsdx-warning: #ffa754;
+  --fsdx-danger: #ff6b6d;
+
+  --fsdx-toolbar-bg: #1a1a2e;
+  --fsdx-toolbar-border: #3a3a5c;
+  --fsdx-toolbar-item-hover-bg: #2a2a4a;
+  --fsdx-toolbar-item-active-bg: #333358;
+
+  --fsdx-menu-active-bg: var(--fsdx-primary-light);
+  --fsdx-menu-active-text: var(--fsdx-primary);
+
+  --fsdx-panel-bg: #222240;
+  --fsdx-panel-border: #3a3a5c;
+
+  --fsdx-input-bg: #1a1a2e;
+  --fsdx-input-border: #3a3a5c;
+
+  --fsdx-btn-bg: #2a2a4a;
+  --fsdx-btn-hover-bg: #333358;
+
+  --fsdx-editor-bg: #1a1a2e;
+  --fsdx-editor-text: #e8e8f0;
+  --fsdx-editor-selection: rgba(91, 140, 255, 0.25);
+
+  --fsdx-dropdown-bg: #222240;
+  --fsdx-dropdown-hover-bg: #2a2a4a;
+}

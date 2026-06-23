@@ -1,0 +1,68 @@
+{
+  "name": "fsdx-rich",
+  "version": "1.0.0",
+  "description": "框架无关的富文本编辑器库，基于 Tiptap，支持主题/国际化/wangEditor 功能全集",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./dist/index.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "rsbuild dev --config demo/rsbuild.config.ts",
+    "build": "rslib build",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "rich-text-editor",
+    "wysiwyg",
+    "tiptap",
+    "editor"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.4.0",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.17.0",
+    "@tiptap/extension-color": "^3.17.0",
+    "@tiptap/extension-font-family": "^3.17.0",
+    "@tiptap/extension-highlight": "^3.17.0",
+    "@tiptap/extension-image": "^3.17.0",
+    "@tiptap/extension-placeholder": "^3.17.0",
+    "@tiptap/extension-subscript": "^3.17.0",
+    "@tiptap/extension-superscript": "^3.17.0",
+    "@tiptap/extension-table": "^3.17.0",
+    "@tiptap/extension-table-cell": "^3.17.0",
+    "@tiptap/extension-table-header": "^3.17.0",
+    "@tiptap/extension-table-row": "^3.17.0",
+    "@tiptap/extension-task-item": "^3.17.0",
+    "@tiptap/extension-task-list": "^3.17.0",
+    "@tiptap/extension-text-align": "^3.17.0",
+    "@tiptap/extension-text-style": "^3.17.0",
+    "@tiptap/starter-kit": "^3.17.0"
+  },
+  "devDependencies": {
+    "@rslib/core": "^0.18.4",
+    "typescript": "^5.9.3"
+  }
+}

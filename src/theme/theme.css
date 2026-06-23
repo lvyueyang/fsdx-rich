@@ -1,0 +1,75 @@
+/* FSdx Rich Editor - Light 主题 CSS 变量 */
+[data-theme='light'] {
+  /* 基础颜色 */
+  --fsdx-bg: #ffffff;
+  --fsdx-bg-secondary: #f5f7fa;
+  --fsdx-bg-hover: #e8eaed;
+  --fsdx-bg-active: #d2d5d9;
+  --fsdx-text: #1f2329;
+  --fsdx-text-secondary: #8f959e;
+  --fsdx-text-disabled: #c9cdd4;
+  --fsdx-border: #dee0e3;
+  --fsdx-border-light: #e5e6eb;
+  --fsdx-shadow: rgba(31, 35, 41, 0.08);
+  --fsdx-shadow-popup: rgba(31, 35, 41, 0.12);
+
+  /* 品牌色 */
+  --fsdx-primary: #3370ff;
+  --fsdx-primary-hover: #2860e1;
+  --fsdx-primary-active: #1f4cc4;
+  --fsdx-primary-light: rgba(51, 112, 255, 0.08);
+
+  /* 功能色 */
+  --fsdx-success: #00b578;
+  --fsdx-warning: #ff8f1f;
+  --fsdx-danger: #ff4d4f;
+
+  /* 工具栏 */
+  --fsdx-toolbar-bg: #ffffff;
+  --fsdx-toolbar-border: #dee0e3;
+  --fsdx-toolbar-height: 40px;
+  --fsdx-toolbar-item-size: 32px;
+  --fsdx-toolbar-item-radius: 4px;
+  --fsdx-toolbar-item-hover-bg: #f2f3f5;
+  --fsdx-toolbar-item-active-bg: #e8eaed;
+  --fsdx-toolbar-gap: 2px;
+  --fsdx-toolbar-padding: 4px 6px;
+
+  /* 菜单项 */
+  --fsdx-menu-active-bg: var(--fsdx-primary-light);
+  --fsdx-menu-active-text: var(--fsdx-primary);
+
+  /* 面板/弹窗 */
+  --fsdx-panel-bg: #ffffff;
+  --fsdx-panel-radius: 8px;
+  --fsdx-panel-padding: 8px;
+  --fsdx-panel-shadow: 0 4px 16px var(--fsdx-shadow-popup);
+  --fsdx-panel-border: var(--fsdx-border);
+
+  /* 输入框 */
+  --fsdx-input-bg: #ffffff;
+  --fsdx-input-border: var(--fsdx-border);
+  --fsdx-input-focus-border: var(--fsdx-primary);
+  --fsdx-input-radius: 4px;
+
+  /* 按钮 */
+  --fsdx-btn-bg: #f2f3f5;
+  --fsdx-btn-hover-bg: #e8eaed;
+  --fsdx-btn-primary-bg: var(--fsdx-primary);
+  --fsdx-btn-primary-text: #ffffff;
+  --fsdx-btn-radius: 4px;
+
+  /* 编辑器内容区 */
+  --fsdx-editor-bg: #ffffff;
+  --fsdx-editor-text: #1f2329;
+  --fsdx-editor-font-size: 14px;
+  --fsdx-editor-line-height: 1.6;
+  --fsdx-editor-padding: 16px;
+  --fsdx-editor-selection: rgba(51, 112, 255, 0.2);
+
+  /* 下拉菜单 */
+  --fsdx-dropdown-bg: #ffffff;
+  --fsdx-dropdown-hover-bg: #f2f3f5;
+  --fsdx-dropdown-radius: 6px;
+  --fsdx-dropdown-item-height: 32px;
+}

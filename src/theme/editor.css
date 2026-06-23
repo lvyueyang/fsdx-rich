@@ -1,0 +1,205 @@
+/* FSdx Rich Editor - 编辑器内容区域基础样式 */
+
+/* 编辑器根容器 */
+.fsdx-rich-editor {
+  border: 1px solid var(--fsdx-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fsdx-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--fsdx-editor-font-size);
+  color: var(--fsdx-text);
+}
+
+/* 编辑器内容区域 */
+.fsdx-editor-content {
+  padding: var(--fsdx-editor-padding);
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  background: var(--fsdx-editor-bg);
+  color: var(--fsdx-editor-text);
+  line-height: var(--fsdx-editor-line-height);
+  outline: none;
+}
+
+.fsdx-editor-content:focus {
+  outline: none;
+}
+
+/* ProseMirror 基础样式 */
+.fsdx-editor-content .ProseMirror {
+  min-height: 168px;
+  outline: none;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  -webkit-font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
+}
+
+.fsdx-editor-content .ProseMirror p {
+  margin: 0 0 8px;
+}
+
+.fsdx-editor-content .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.fsdx-editor-content .ProseMirror h1,
+.fsdx-editor-content .ProseMirror h2,
+.fsdx-editor-content .ProseMirror h3,
+.fsdx-editor-content .ProseMirror h4,
+.fsdx-editor-content .ProseMirror h5,
+.fsdx-editor-content .ProseMirror h6 {
+  margin: 16px 0 8px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fsdx-editor-content .ProseMirror h1 { font-size: 28px; }
+.fsdx-editor-content .ProseMirror h2 { font-size: 24px; }
+.fsdx-editor-content .ProseMirror h3 { font-size: 20px; }
+.fsdx-editor-content .ProseMirror h4 { font-size: 18px; }
+.fsdx-editor-content .ProseMirror h5 { font-size: 16px; }
+.fsdx-editor-content .ProseMirror h6 { font-size: 14px; }
+
+.fsdx-editor-content .ProseMirror ul,
+.fsdx-editor-content .ProseMirror ol {
+  padding-left: 24px;
+  margin: 0 0 8px;
+}
+
+.fsdx-editor-content .ProseMirror li {
+  margin-bottom: 4px;
+}
+
+.fsdx-editor-content .ProseMirror blockquote {
+  border-left: 3px solid var(--fsdx-primary);
+  padding: 4px 0 4px 16px;
+  margin: 8px 0;
+  color: var(--fsdx-text-secondary);
+}
+
+.fsdx-editor-content .ProseMirror pre {
+  background: var(--fsdx-bg-secondary);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.fsdx-editor-content .ProseMirror code {
+  background: var(--fsdx-bg-secondary);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+.fsdx-editor-content .ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+
+.fsdx-editor-content .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--fsdx-border);
+  margin: 16px 0;
+}
+
+.fsdx-editor-content .ProseMirror a {
+  color: var(--fsdx-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fsdx-editor-content .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.fsdx-editor-content .ProseMirror video {
+  max-width: 100%;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.fsdx-editor-content .ProseMirror iframe {
+  max-width: 100%;
+  border-radius: 4px;
+  margin: 8px 0;
+  border: none;
+}
+
+/* 表格样式 */
+.fsdx-editor-content .ProseMirror table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.fsdx-editor-content .ProseMirror th,
+.fsdx-editor-content .ProseMirror td {
+  border: 1px solid var(--fsdx-border);
+  padding: 8px 12px;
+  text-align: left;
+  min-width: 60px;
+  position: relative;
+}
+
+.fsdx-editor-content .ProseMirror th {
+  background: var(--fsdx-bg-secondary);
+  font-weight: 600;
+}
+
+/* 选中文本背景 */
+.fsdx-editor-content .ProseMirror ::selection {
+  background: var(--fsdx-editor-selection);
+}
+
+/* 占位文本 */
+.fsdx-editor-content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--fsdx-text-disabled);
+  pointer-events: none;
+  height: 0;
+}
+
+/* 任务列表样式 */
+.fsdx-editor-content .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.fsdx-editor-content .ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fsdx-editor-content .ProseMirror ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fsdx-editor-content .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  cursor: pointer;
+  accent-color: var(--fsdx-primary);
+}
+
+.fsdx-editor-content .ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1;
+}
+
+/* 只读模式 */
+.fsdx-editor-content[contenteditable='false'] {
+  cursor: default;
+}
